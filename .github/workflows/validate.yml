@@ -1,0 +1,30 @@
+name: Validate WikiAI Dataset and Schema Peek demo (read-only)
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: '3.12'
+      - name: Validate historical public dataset and privacy boundaries
+        run: python scripts/validate_dataset.py
+      - name: Check that the demo source matches the publication contract
+        run: python scripts/validate_demo_pins.py
+      - name: Validate demo JavaScript
+        run: |
+          node --check schema-peek-space/app.js
+          node --test scripts/test-schema-peek-space.mjs

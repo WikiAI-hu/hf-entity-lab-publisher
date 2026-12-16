@@ -31,9 +31,9 @@ Its `schema-peek-space/` source uses the pinned 1.1.0 JSON-LD inspection engine 
 
 `publish-schema-peek.yml` validates the pinned inspection-engine blobs, tests and static application metadata, then publishes only `schema-peek-space/` to the dedicated `spaces/wikiaihu/wikiai-schema-peek` OIDC resource. It is triggered by `.github/deploy/schema-peek.request` changes on `main` or manual dispatch. A README-only documentation change does not trigger this deployment. The application is source-available under its project license; the adapted Schema.org vocabulary has a separate CC BY-SA 3.0 license.
 
-**Policy:** no unrelated Google profile identifiers, confidential data, unrestricted research-method recipes or decommissioned personal domain links. Publisher/author and independent business identity remain distinct. `license: other` is not a blanket licence to train models or reproduce third-party works. DOI assignment alone is not a research endorsement.
+**Policy:** no unrelated Google profile identifiers, confidential data, or unrestricted research-method recipes. Preserve the October 22 historical dataset snapshot and its privacy filter; the restored personal domain https://www.varhelyicsanad.hu/ is an active, separate professional reference and must not be globally replaced or treated as defunct. Publisher/author and independent business identity remain distinct. `license: other` is not a blanket licence to train models or reproduce third-party works. DOI assignment alone is not a research endorsement.
 
-Validation: `python3 scripts/validate_dataset.py`.
+Validation: `python3 scripts/validate_dataset.py` and `python3 scripts/validate_demo_pins.py`. The read-only `.github/workflows/validate.yml` runs dataset privacy checks, demo pin verification, syntax and unit tests independently of the OIDC publishing workflows. It does not publish to Hugging Face or request an identity token.
 
 See [Hungarian setup](SETUP-HU.md).
 
