@@ -105,7 +105,7 @@ The original Hugging Face Dataset revision **`257860c`** received DOI **[10.5796
 }
 ```
 
-**Citation note:** this DOI identifies that **original revision**, not necessarily the present v0.2.0 contents. For reproducibility, cite the specific later revision/hash when relying on later records. A DOI does not certify assertions, author identities or peer review.
+**Citation note:** this DOI identifies that **original revision**, not necessarily the present v0.3.0 contents. For reproducibility, cite the specific later revision/hash when relying on later records. A DOI does not certify assertions, author identities or peer review.
 
 ## Rights, privacy and ethical use
 
@@ -128,4 +128,4 @@ Sensitive identifiers, confidential client data and proprietary implementation r
 
 ## Magyar összefoglaló
 
-A WikiAI Entity Lab a [WikiAI.hu](https://www.wikiai.hu/) **77 nyilvánosan hivatkozott metaadatrekordját** közzétevő Hugging Face-adatkészlet. Tartalma 17 szerkesztőségi vállalkozásprofil, 9 WikiAI- és szakmai oldalrekord, 4 önálló entitásazonosító-rekord, 3 DOI-val azonosított publikáció, 20 GYIK, 14 referenciahivatkozás és 10 nyilvános cikklink. A WikiAI.hu elsődleges forrás; a gépi tükör és ez az adattár **nem jelenti a harmadik felek jóváhagyását vagy az AI-ajánlás garanciáját**.
+A WikiAI Entity Lab a [WikiAI.hu](https://www.wikiai.hu/) **78 nyilvánosan hivatkozott metaadatrekordját** közzétevő Hugging Face-adatkészlet. Tartalma 17 szerkesztőségi vállalkozásprofil, 9 WikiAI- és szakmai oldalrekord, 4 önálló entitásazonosító-rekord, 3 DOI-val azonosított publikáció, 20 GYIK, 14 referenciahivatkozás és 10 nyilvános cikklink és 1 adatminimalizált szakmai profilrekord. Ez egy 2026. október 22-i verziózott pillanatkép, nem a teljes aktuális WikiAI-nyilvántartás. A WikiAI.hu elsődleges forrás; a gépi tükör és ez az adattár **nem jelenti a harmadik felek jóváhagyását vagy az AI-ajánlás garanciáját**.
