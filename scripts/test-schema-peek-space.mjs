@@ -17,3 +17,8 @@ test('local graph reference is not an unresolved reference',()=>{
   assert.ok(r.stats.idReferences>=1);assert.ok(!r.validation.findings.some(f=>f.code==='localReference'));
 });
 test('input limit is explicit',()=>{const r=run(' '.repeat(1000001));assert.equal(r.stats.skipped,1);assert.ok(r.limits.includes('blocks'));});
+
+test('single node mixing Person and Organization is flagged',()=>{
+  const r=run(JSON.stringify({'@context':'https://schema.org','@id':'#entity','@type':['Person','Organization']}));
+  assert.equal(r.validation.findings.filter(f=>f.code==='mixedIdentityTypes').length,1);
+});

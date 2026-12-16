@@ -19,14 +19,14 @@ jobs:
       id-token: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
       - name: Validate pinned engine and demo
         run: |
           cd schema-peek-space
           test "$(git hash-object extension/core.js)" = a85547b4541c241f678dfcfddf064538c0701594
-          test "$(git hash-object extension/validate.js)" = 469b7795e626a012ac83ce9750078e449b931c0b
+          test "$(git hash-object extension/validate.js)" = 309d1f08d8918e9d113aa87b1a6c5fd08f1a98cb
           test "$(git hash-object extension/vocabulary.js)" = f62d1d441dd05f02371f5ac811b6632aaa0c25f9
           test "$(git hash-object extension/SCHEMA-ATTRIBUTION.txt)" = 79bc14ae86ac0f921c91df79b1d0920780bc118b
           node --check app.js
@@ -36,14 +36,16 @@ jobs:
           grep -qx 'sdk: static' README.md
           grep -qx 'app_file: index.html' README.md
           grep -qx 'license: other' README.md
-      - name: Install Hugging Face CLI
-        run: |
-          curl -LsSf https://hf.co/cli/install.sh | bash
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install version-pinned Hugging Face CLI
+        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: '3.12'
+      - run: "python -m pip install --only-binary=:all: huggingface_hub==1.19.0"
+      - run: python -m pip show huggingface_hub
       - name: Publish only the Schema Peek Space via OIDC
         env:
           HF_OIDC_RESOURCE: spaces/wikiaihu/wikiai-schema-peek
         run: |
           hf upload wikiaihu/wikiai-schema-peek ./schema-peek-space . \
             --repo-type space \
-            --commit-message "WikiAI Schema Peek 1.1.0 demo ${GITHUB_SHA::7}"
+            --commit-message "WikiAI Schema Peek 1.1.1 demo ${GITHUB_SHA::7}"

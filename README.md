@@ -20,7 +20,7 @@ Changes to `dataset/` trigger `.github/workflows/publish.yml`. It validates inpu
 
 The [WikiAI Schema Peek Space](https://huggingface.co/spaces/wikiaihu/wikiai-schema-peek) is an independent static browser-based application in the WikiAI.hu technical ecosystem, separate from the Entity Lab dataset, the Entity Lab Space and the organization-card Space.
 
-Its `schema-peek-space/` source uses the pinned 1.1.0 JSON-LD inspection engine and adapted Schema.org 30.1 vocabulary. It analyzes user-pasted JSON-LD locally in the browser; it does not fetch the supplied website or inspect the current tab. The [Chrome extension](https://chrome.google.com/webstore/detail/glegjhmdanhbloojggfdphgohgfmmheh) is the separate installable edition.
+Its `schema-peek-space/` source uses the pinned 1.1.1 JSON-LD inspection engine and adapted Schema.org 30.1 vocabulary. It analyzes user-pasted JSON-LD locally in the browser; it does not fetch the supplied website or inspect the current tab. The [Chrome extension](https://chrome.google.com/webstore/detail/glegjhmdanhbloojggfdphgohgfmmheh) is the separate installable edition.
 
 - [Official software documentation](https://www.wikiai.hu/wikiai-schema-peek/)
 - [Chrome extension source, tests and license](https://github.com/WikiAI-hu/wikiai-schema-peek)

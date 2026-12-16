@@ -173,11 +173,14 @@ export function validateReport(report){
   if(!out.limits.length&&!(report.limits||[]).length){
     for(const r of refRecords){if(typeof r.id==='string'&&!r.id.startsWith('_:')&&r.id.startsWith(thisDoc+'#')&&!idMap.has(r.id))add('info','localReference',r,'@id',r.id,'matching declaration in the inspected JSON-LD');}
   }
+  // Anonymous objects can also mix mutually distinct entity types.
+  for(const r of records){
+    if(!r.id&&typeMatches(r.known||[],['Person'])&&typeMatches(r.known||[],['Organization']))add('warning','mixedIdentityTypes',r,'@type',r.known.join(', '),'review Person and Organization identity separation');
+  }
   for(const [id,d] of idMap){
-    if(d.records.length<2)continue;
     const unique=[...new Set(d.types)];
     if(typeMatches(unique,['Person'])&&typeMatches(unique,['Organization']))add('warning','mixedIdentityTypes',d.records[0],'@id',id,'review Person and Organization identity separation');
-    if(d.names.size>1)add('info','differentNames',d.records[0],'name',[...d.names].slice(0,5).join(' / '),'review names; multilingual or alternate labels may be intentional');
+    if(d.records.length>1&&d.names.size>1)add('info','differentNames',d.records[0],'name',[...d.names].slice(0,5).join(' / '),'review names; multilingual or alternate labels may be intentional');
   }
   if((report.page.canonical||[]).length>1)add('warning','multipleCanonical',null,'canonical',String(report.page.canonical.length),'review canonical declarations');
   if(report.stats?.blocks&&!records.some(r=>r.c.schema||r.types?.some(t=>t.kind==='schema')))add('info','noSchemaContext',null,'@context',undefined,'recognizable Schema.org namespace/context');
